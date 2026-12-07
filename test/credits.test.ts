@@ -138,6 +138,16 @@ test("quota: used / allowance at start, refreshed after a Copilot reply, ? when 
 	expect(hits).toEqual([QUOTA, CHAT, QUOTA]);
 });
 
+test("quota: a login that names github.com as its domain counts as github.com", async () => {
+	hits.length = 0;
+	quotaReplies = ["ok"];
+	const pi = startPi(oauth({ enterpriseUrl: "github.com" }), [quota]);
+	await pi.waitFor((r) => r.texts("quota").length >= 1);
+	pi.stop();
+	expect(pi.texts("quota")).toEqual(["Copilot 1,088 / 1,500"]);
+	expect(hits).toEqual([QUOTA]);
+});
+
 test("quota: ? and no request without a github.com login", async () => {
 	for (const auth of [apiKey, oauth({ enterpriseUrl: "github.example.com" })]) {
 		hits.length = 0;

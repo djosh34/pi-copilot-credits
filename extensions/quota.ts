@@ -10,8 +10,8 @@ const isCount = (v: unknown): v is number => typeof v === "number" && Number.isF
 
 async function fetchQuota(): Promise<string> {
 	const login = readStoredCredential(COPILOT);
-	// github.com only: an enterprise login counts as a failure.
-	if (login?.type !== "oauth" || login.enterpriseUrl) throw new Error("no github.com Copilot login");
+	// github.com only (pi stores no domain, or "github.com" if typed); an enterprise login counts as a failure.
+	if (login?.type !== "oauth" || (login.enterpriseUrl || "github.com") !== "github.com") throw new Error("no github.com Copilot login");
 	const res = await fetch(URL, {
 		headers: { Authorization: `Bearer ${login.refresh}`, Accept: "application/json" },
 		signal: AbortSignal.timeout(10_000),
