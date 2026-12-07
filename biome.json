@@ -1,0 +1,5 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+	"formatter": { "lineWidth": 140 },
+	"linter": { "rules": { "suspicious": { "noExplicitAny": "error" } } }
+}

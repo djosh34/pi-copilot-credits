@@ -1,0 +1,20 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bunx @biomejs/biome@2.6.8 check .
+      - run: bun add -g @earendil-works/pi-coding-agent@1.5.2
+      - run: echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+      - run: pi --version && bun test --timeout 30000
